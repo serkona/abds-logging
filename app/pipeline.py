@@ -57,6 +57,7 @@ class Pipeline:
     def consume(self):
         consumer = Consumer({"bootstrap.servers": BROKERS, "group.id": GROUP,
                              "auto.offset.reset": "earliest", "enable.auto.commit": False,
+                             "topic.metadata.refresh.interval.ms": 5000,
                              "session.timeout.ms": 10000, "fetch.wait.max.ms": 100})
         consumer.subscribe([TOPIC])
         fastest, slowest = float("inf"), 0
