@@ -1,0 +1,68 @@
+<clickhouse>
+    <zookeeper>
+        <node>
+            <host>keeper-1</host>
+            <port>9181</port>
+        </node>
+        <node>
+            <host>keeper-2</host>
+            <port>9181</port>
+        </node>
+        <node>
+            <host>keeper-3</host>
+            <port>9181</port>
+        </node>
+    </zookeeper>
+    <remote_servers>
+        <logging>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <weight>1</weight>
+                <replica>
+                    <host>clickhouse-1</host>
+                    <port>9000</port>
+                    <user from_env="CLICKHOUSE_USER" />
+                    <password from_env="CLICKHOUSE_PASSWORD" />
+                </replica>
+                <replica>
+                    <host>clickhouse-2</host>
+                    <port>9000</port>
+                    <user from_env="CLICKHOUSE_USER" />
+                    <password from_env="CLICKHOUSE_PASSWORD" />
+                </replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <weight>1</weight>
+                <replica>
+                    <host>clickhouse-3</host>
+                    <port>9000</port>
+                    <user from_env="CLICKHOUSE_USER" />
+                    <password from_env="CLICKHOUSE_PASSWORD" />
+                </replica>
+                <replica>
+                    <host>clickhouse-4</host>
+                    <port>9000</port>
+                    <user from_env="CLICKHOUSE_USER" />
+                    <password from_env="CLICKHOUSE_PASSWORD" />
+                </replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <weight>1</weight>
+                <replica>
+                    <host>clickhouse-5</host>
+                    <port>9000</port>
+                    <user from_env="CLICKHOUSE_USER" />
+                    <password from_env="CLICKHOUSE_PASSWORD" />
+                </replica>
+                <replica>
+                    <host>clickhouse-6</host>
+                    <port>9000</port>
+                    <user from_env="CLICKHOUSE_USER" />
+                    <password from_env="CLICKHOUSE_PASSWORD" />
+                </replica>
+            </shard>
+        </logging>
+    </remote_servers>
+</clickhouse>

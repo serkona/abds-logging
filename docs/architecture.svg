@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="892" viewBox="0 0 1360 892">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse">
+      <path d="M0 0 7 3.5 0 7Z" fill="#46627c"/>
+    </marker>
+    <style>
+      text {font: 17px Arial, sans-serif; fill: #3a526a}
+      .title {font-size: 23px; font-weight: bold; fill: #112d46}
+      .code {font: 16px monospace; fill: #185286}
+      .edge {fill: none; stroke: #46627c; stroke-width: 2; marker-end: url(#arrow)}
+      .label {font-size: 15px; fill: #34516a; text-anchor: middle}
+      rect {fill: white; stroke: #b7c8d8; stroke-width: 1.5; rx: 12}
+      .core {fill: #e4f2ff; stroke: #78a8d1}
+      .metrics {fill: #e4f6f1; stroke: #63ad9b}
+    </style>
+  </defs>
+  <path fill="#f6f9fc" d="M0 0h1360v892H0z"/>
+  <rect x="28" y="34" width="252" height="108"/>
+  <text x="50" y="67" class="title">data/logs</text>
+  <text x="50" y="98">app.jsonl · services.log</text>
+  <text x="50" y="122">gateway.log</text>
+  <rect x="428" y="34" width="355" height="108" class="core"/>
+  <text x="450" y="67" class="title">Airflow</text>
+  <text x="450" y="97" class="code">file_ingest</text>
+  <text x="450" y="122">Смещения файлов на диске</text>
+  <path class="edge" d="M280 88H426"/>
+  <text x="353" y="77" class="label">строки</text>
+  <rect x="428" y="200" width="355" height="64"/>
+  <text x="450" y="239">PostgreSQL · запуски DAG</text>
+  <path class="edge" d="M492 142V198"/>
+  <text x="570" y="177" class="label">метаданные</text>
+  <rect x="980" y="34" width="352" height="356" class="core"/>
+  <text x="1002" y="71" class="title">Kafka · KRaft</text>
+  <text x="1002" y="103">kafka-1 · kafka-2 · kafka-3</text>
+  <rect x="1002" y="131" width="308" height="113"/>
+  <text x="1022" y="167" class="title">logs.raw</text>
+  <text x="1022" y="198">6 партиций · 3 копии</text>
+  <text x="1022" y="222">Подтверждение от ≥ 2 узлов</text>
+  <text x="1002" y="289">Группа чтения</text>
+  <text x="1002" y="320" class="code">logs_ingest</text>
+  <text x="1002" y="357">Смещения после вставки</text>
+  <path class="edge" d="M783 87H978"/>
+  <text x="880" y="75" class="label">пакеты из файлов</text>
+  <rect x="28" y="314" width="252" height="105"/>
+  <text x="50" y="351" class="title">Клиент HTTP</text>
+  <text x="50" y="380">JSON · Swagger UI</text>
+  <rect x="428" y="303" width="355" height="143" class="core"/>
+  <text x="450" y="337" class="title">app · FastAPI</text>
+  <text x="450" y="368">Буфер и отправка в Kafka</text>
+  <text x="450" y="396">Парсеры JSON, syslog и CLF</text>
+  <text x="450" y="424">Запись пачками и поиск</text>
+  <path class="edge" d="M280 345H426"/>
+  <text x="353" y="334" class="label">POST /logs</text>
+  <path class="edge" d="M428 399H282" marker-start="url(#arrow)"/>
+  <text x="353" y="387" class="label">GET /logs/search</text>
+  <path class="edge" d="M783 324H978"/>
+  <text x="880" y="313" class="label">конверты HTTP</text>
+  <path class="edge" d="M980 376H785"/>
+  <text x="880" y="365" class="label">чтение конвертов</text>
+  <rect x="980" y="448" width="352" height="76"/>
+  <text x="1002" y="480" class="title">streamer</text>
+  <text x="1002" y="505">Поток трёх форматов</text>
+  <path class="edge" d="M1043 448V392"/>
+  <text x="1151" y="424" class="label">поток конвертов</text>
+  <rect x="28" y="546" width="252" height="106" class="metrics"/>
+  <text x="50" y="588" class="title">Prometheus</text>
+  <text x="50" y="619">Опрос каждые 5 с</text>
+  <path class="edge" d="M467 446V491H154V544"/>
+  <text x="310" y="479" class="label">/metrics · HTTP, Kafka, парсинг</text>
+  <rect x="28" y="747" width="252" height="104" class="metrics"/>
+  <text x="50" y="787" class="title">Grafana</text>
+  <text x="50" y="818">Состояние сервисов</text>
+  <path class="edge" d="M154 652V745"/>
+  <text x="211" y="706" class="label">PromQL</text>
+  <rect x="428" y="546" width="540" height="305" class="core"/>
+  <text x="450" y="581" class="title">ClickHouse · logging</text>
+  <text x="450" y="612">clickhouse-1/2 · clickhouse-3/4 · clickhouse-5/6</text>
+  <text x="450" y="644" class="code">logs_dist → logs</text>
+  <text x="450" y="682">При вставке обновляются три витрины</text>
+  <text x="450" y="716" class="code">mart_logs_by_time</text>
+  <text x="450" y="745" class="code">mart_source_stats</text>
+  <text x="450" y="774" class="code">mart_error_types</text>
+  <text x="450" y="819">Чтение через обёртки *_dist</text>
+  <path class="edge" d="M664 446V544" marker-start="url(#arrow)"/>
+  <text x="752" y="504" class="label">INSERT и SELECT</text>
+  <path class="edge" d="M428 602H282"/>
+  <text x="353" y="590" class="label">метрики :9363</text>
+  <rect x="1100" y="570" width="232" height="105"/>
+  <text x="1118" y="605" class="title">Keeper</text>
+  <text x="1118" y="638">keeper-1, 2, 3</text>
+  <path class="edge" d="M968 624H1098" marker-start="url(#arrow)"/>
+  <text x="1034" y="611" class="label">репликация</text>
+  <rect x="1100" y="734" width="232" height="117" class="metrics"/>
+  <text x="1118" y="770" class="title">Superset</text>
+  <text x="1118" y="798">Logs · 7 графиков</text>
+  <text x="1118" y="826">Настройки в SQLite</text>
+  <path class="edge" d="M968 796H1098"/>
+  <text x="1034" y="784" class="label">витрины</text>
+</svg>

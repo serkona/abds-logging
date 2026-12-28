@@ -1,0 +1,7 @@
+fastapi==0.162.3
+uvicorn==0.54.0
+confluent-kafka==2.16.1
+requests==2.32.5
+prometheus-client==0.23.1
+coverage==7.10.7
+httpx==0.28.1

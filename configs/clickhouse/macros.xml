@@ -1,0 +1,7 @@
+<clickhouse>
+    <macros>
+        <cluster>logging</cluster>
+        <shard from_env="SHARD" />
+        <replica from_env="REPLICA" />
+    </macros>
+</clickhouse>
