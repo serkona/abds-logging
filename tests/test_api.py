@@ -29,12 +29,25 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(response.status_code, 400)
             self.assertTrue(response.json()["message"])
 
+    def test_invalid_dates(self):
+        for date in ("2027-01-07T12+03:00", "2027-01-07T12:00:03+00:00",
+                     "2027-01-07T12:00:03.123Z", "2027-02-29T12:00:03Z"):
+            with self.subTest(date=date):
+                event = dict(self.event, created_at=date)
+                for body in (event, [self.event, event]):
+                    self.assertEqual(self.client.post("/logs", json=body).status_code, 400)
+                for key in ("from", "to"):
+                    response = self.client.get("/logs/search", params={key: date})
+                    self.assertEqual(response.status_code, 400)
+
     def test_invalid_search(self):
-        for params in ("level=unknown", "limit=0", "limit=1001", "offset=-1", "from=2025",
+        for params in ("level=unknown", "limit=0", "limit=1001", "limit=2.0",
+                       "offset=0.0", "offset=-1", "from=2025",
                        "from=2026-01-02T00:00:00Z&to=2026-01-01T00:00:00Z"):
-            response = self.client.get("/logs/search?" + params)
-            self.assertEqual(response.status_code, 400)
-            self.assertTrue(response.json()["message"])
+            with self.subTest(params=params):
+                response = self.client.get("/logs/search?" + params)
+                self.assertEqual(response.status_code, 400)
+                self.assertTrue(response.json()["message"])
 
     def test_delivery(self):
         for body in (self.event, [self.event, dict(self.event, level="error", user_id=42)]):

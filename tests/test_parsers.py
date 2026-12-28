@@ -45,6 +45,16 @@ class ParserTest(unittest.TestCase):
             self.assertEqual(row["message"], "GET / HTTP/1.1")
             self.assertEqual(row["http_status_code"], status)
 
+    def test_clf_request(self):
+        for request in ("GET /orders?page=1 HTTP/2", "OPTIONS * HTTP/1.1", "POST https://shop/orders HTTP/1.1"):
+            raw = f'10.0.0.1 - - [02/Jan/2026:03:04:05 +0000] "{request}" 200 42'
+            row = parse(envelope(raw, "clf", "shop", "web", "dev"))
+            self.assertEqual(row["message"], request)
+        for request in ("garbage", "GET /orders", "GET HTTP/1.1", "GET /orders HTTP/x"):
+            raw = f'10.0.0.1 - - [02/Jan/2026:03:04:05 +0000] "{request}" 200 42'
+            with self.subTest(request=request), self.assertRaises(ValueError):
+                parse(envelope(raw, "clf", "shop", "web", "dev"))
+
     def test_bad_input(self):
         cases = [("json", "{}"), ("xml", "{}"), ("syslog", "<1>1 - - - - - - text"),
                  ("syslog", f"<4>1 {DATE} web app 1 - -"), ("syslog", f"<192>1 {DATE} x y - - - text"),
