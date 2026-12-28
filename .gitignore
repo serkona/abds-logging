@@ -24,7 +24,6 @@ Thumbs.db
 # ============================================
 # Environment files
 # ============================================
-.env
 .env.production
 .env.development
 # .env.local - НЕ игнорируем! Должен быть в git
@@ -98,3 +97,7 @@ yarn-error.log*
 vendor/
 composer.phar
 composer.lock
+
+data/
+volume/
+.coverage*

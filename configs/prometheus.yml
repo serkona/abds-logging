@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: app
+    static_configs:
+      - targets: ["app:8080"]
+  - job_name: clickhouse
+    static_configs:
+      - targets: ["clickhouse-1:9363", "clickhouse-2:9363", "clickhouse-3:9363",
+                  "clickhouse-4:9363", "clickhouse-5:9363", "clickhouse-6:9363"]
